@@ -8,6 +8,7 @@
 namespace OCA\Watsonx\Controller;
 
 use Exception;
+use OCA\Watsonx\AuditLog\Operation;
 use OCA\Watsonx\Service\WatsonxSettingsService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -15,6 +16,7 @@ use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 
 class ConfigController extends Controller {
@@ -22,6 +24,7 @@ class ConfigController extends Controller {
 		string $appName,
 		IRequest $request,
 		private WatsonxSettingsService $watsonxSettingsService,
+		private IEventDispatcher $eventDispatcher,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -60,6 +63,12 @@ class ConfigController extends Controller {
 		} catch (Exception $e) {
 			return new DataResponse($e->getMessage(), Http::STATUS_BAD_REQUEST);
 		}
+		if (isset($values['api_key'])) {
+			$event = $values['api_key'] === ''
+				? Operation::AccountDisconnected->event('watsonx.ai API key of user %s was removed', ['userId' => $this->userId])
+				: Operation::AccountConnected->event('User %s set their watsonx.ai API key', ['userId' => $this->userId]);
+			$this->eventDispatcher->dispatchTyped($event);
+		}
 		return new DataResponse('');
 	}
 
@@ -78,7 +87,7 @@ class ConfigController extends Controller {
 		} catch (Exception $e) {
 			return new DataResponse($e->getMessage(), Http::STATUS_BAD_REQUEST);
 		}
-
+		$this->logAdminConfigUpdated($values);
 		return new DataResponse('');
 	}
 
@@ -95,7 +104,19 @@ class ConfigController extends Controller {
 		} catch (Exception $e) {
 			return new DataResponse($e->getMessage(), Http::STATUS_BAD_REQUEST);
 		}
-
+		$this->logAdminConfigUpdated($values);
 		return new DataResponse('');
+	}
+
+	/**
+	 * Writes an admin audit entry naming the changed admin settings, without their values.
+	 *
+	 * @param array $values key/value pairs that were stored in app config
+	 */
+	private function logAdminConfigUpdated(array $values): void {
+		if ($values === []) {
+			return;
+		}
+		$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event('watsonx.ai integration admin settings %s were changed', ['changedKeys' => implode(', ', array_keys($values))]));
 	}
 }
