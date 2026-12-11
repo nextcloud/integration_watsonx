@@ -2,6 +2,7 @@ OC.L10N.register(
     "integration_watsonx",
     {
     "Default" : "Standaard",
+    "Text generation" : "Tekst genereren",
     "Bad HTTP method" : "Foute HTTP methode",
     "Bad credentials" : "Foute inloggegevens",
     "Detect language" : "Detecteer taal",
