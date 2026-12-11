@@ -33,6 +33,16 @@ Negative:
 
 Learn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).
 
+## Audit log
+
+With the `admin_audit` app enabled, the following actions are written to the audit log. API keys and other setting values are never logged.
+
+| Operation | Logged when |
+| --- | --- |
+| `integration_watsonx.account.connected` | A user set their personal watsonx.ai API key. |
+| `integration_watsonx.account.disconnected` | A user removed their personal watsonx.ai API key. |
+| `integration_watsonx.admin_config.updated` | An admin changed the watsonx.ai integration settings. Only the names of the changed settings are logged. |
+
 ## Limitations
 
 > [!WARNING]
