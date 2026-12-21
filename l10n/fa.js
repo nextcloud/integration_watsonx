@@ -10,7 +10,7 @@ OC.L10N.register(
     "Unknown text generation error" : "خطای ناشناخته در تولید متن",
     "Bad HTTP method" : "متد HTTP نامعتبر",
     "Bad credentials" : "اطلاعات ورود نامعتبر",
-    "API request error: " : "خطای درخواست API:",
+    "API request error: " : "خطای درخواست API: ",
     "Detect language" : "تشخیص زبان",
     "Friendlier" : "دوستانه‌تر",
     "More formal" : "رسمی‌تر",
