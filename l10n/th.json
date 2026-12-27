@@ -1,0 +1,9 @@
+{ "translations": {
+    "Default" : "ค่าเริ่มต้น",
+    "Detect language" : "ตรวจจับภาษาอัตโนมัติ",
+    "Request timeout (seconds)" : "หมดเวลาคำขอ (วินาที)",
+    "Authentication" : "การตรวจสอบสิทธิ์",
+    "Username" : "ชื่อผู้ใช้",
+    "API key" : "รหัส API"
+},"pluralForm" :"nplurals=1; plural=0;"
+}
